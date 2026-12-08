@@ -19,7 +19,7 @@ fn main() {
             .read_line(&mut guess)
             .expect("Failed to read line");
 
-        /* strong type inference needs types to match
+        /* strong type inference needs types tomatch
         trim method eliminates \n and whitespace
         both read_line and parse return Result types which can be Ok and Err */
 
