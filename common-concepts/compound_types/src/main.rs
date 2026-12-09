@@ -1,5 +1,5 @@
 fn main() {
-    let tup = (12, 2.0, 'x');
+    let tup: (i32, f64, char) = (12, 2.0, 'x');
     /* {tup.2} doesn't work because it counts as an expression */
     println!("Second value is {}", tup.2);
 

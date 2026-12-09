@@ -1,5 +1,5 @@
 fn main() {
-    let mut arr: Vec<i32> = vec![1, 2, 3];
+    let mut arr: Vec<i32> = ![1, 2, 3];
     /* arr goes from R, W, O to just R, num gets
     default perms (not W though because no mut) */
 
