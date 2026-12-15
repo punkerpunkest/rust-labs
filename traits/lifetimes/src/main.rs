@@ -1,0 +1,23 @@
+// returns overlap of params lifetimes
+fn longestString<'a>(a: &'a str, b: &'a str) -> &'a str {
+    if a.len() > b.len() { a } else { b }
+}
+
+// specifying lifetime parameters depend on whats returned
+fn longest<'a>(x: &'a str, y: &str) -> &'a str {
+    x
+}
+
+// we're allowed to have references in structs but only with lifetimes
+// guarntee that instance of importantExcerpt can't outlive reference it
+// holds in its field
+struct importantExcerpt<'a> {
+    part: &'a str,
+}
+
+fn main() {
+    let a = "abc";
+    let b = "bcd";
+
+    let longer = longestString(a, b);
+}
