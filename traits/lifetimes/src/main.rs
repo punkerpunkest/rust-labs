@@ -15,6 +15,14 @@ struct importantExcerpt<'a> {
     part: &'a str,
 }
 
+// third lifetime elision rule
+impl<'a> importantExcerpt<'a> {
+    fn announce_and_return_part(&self, announcement: &str) -> &str {
+        println!("Attention please: {announcement}");
+        self.part
+    }
+}
+
 fn main() {
     let a = "abc";
     let b = "bcd";
