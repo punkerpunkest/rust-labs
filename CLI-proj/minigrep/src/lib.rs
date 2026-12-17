@@ -1,3 +1,11 @@
+/// Returns every line of `contents` that contains `query`.
+///
+/// # Examples
+///
+/// ```
+/// let contents = "Rust:\nsafe, fast, productive.\nPick three.";
+/// assert_eq!(vec!["safe, fast, productive."], minigrep::search("duct", contents));
+/// ```
 pub fn search<'a>(query: &str, contents: &'a str) -> Vec<&'a str> {
     // minimize mutable state, which opens opportunity for concurrency
     contents
