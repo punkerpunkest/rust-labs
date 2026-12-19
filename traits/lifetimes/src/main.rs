@@ -24,8 +24,20 @@ impl<'a> importantExcerpt<'a> {
 }
 
 fn main() {
-    let a = "abc";
-    let b = "bcd";
+    let a = String::from("hi");
+    let longest;
+    {
+        // compiler only sees fn signature
+        // it doesn't know if the ref thats being output will be to a or b
+        // UNLESS a lifeline is specified
 
-    let longer = longestString(a, b);
+        // here it rets 'a meaning overlap of lifetime of inputs
+        // since holders must always outlive references, this means
+        // the lifetime of the holder must always outlast its ref's
+        // hence the error
+
+        let longer = String::from("i am longer");
+        longest = longestString(&a, &longer);
+    }
+    println!("longer: {}", longest);
 }

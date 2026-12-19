@@ -11,8 +11,7 @@ struct Node {
 // this is a case for weak ref, child should not own pointer to parents
 fn main() {
     let leaf = Rc::new(Node {
-        value: 3,
-        // empty weak resolves to none
+        value: 2,
         parent: RefCell::new(Weak::new()),
         children: RefCell::new(vec![]),
     });
