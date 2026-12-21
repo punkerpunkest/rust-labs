@@ -18,6 +18,10 @@ let tx_fut = async move {
 
 
 // remember that Rust takes every async block as UNIQUE anon type 
+// an async block doesn't have the Unpin marker trait
+// the trait means - it can move in memory at any time
+// state machine stores everything it needs across an await
+
 let futures: Vec<Box<dyn Future<Output = ()>>> =
     vec![Box::new(tx1_fut), Box::new(rx_fut), Box::new(tx_fut)];
 
